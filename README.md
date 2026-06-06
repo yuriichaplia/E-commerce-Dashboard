@@ -137,7 +137,7 @@ Stores item-level order details.
 
 ```bash
 git clone https://github.com/yuriichaplia/E-commerce-Dashboard
-cd ecommerce-analytics-dashboard
+cd E-commerce-Dashboard
 ```
 
 ### 2. Create a virtual environment
