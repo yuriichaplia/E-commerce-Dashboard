@@ -136,7 +136,7 @@ Stores item-level order details.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/ecommerce-analytics-dashboard.git
+git clone https://github.com/yuriichaplia/E-commerce-Dashboard
 cd ecommerce-analytics-dashboard
 ```
 
@@ -404,6 +404,4 @@ Exact values may change if the dataset is regenerated.
 - Marketing channels, acquisition costs, and return reasons are not included yet.
 
 ---
-#   E - c o m m e r c e - D a s h b o a r d 
- 
- # E-commerce-Dashboard
+#
