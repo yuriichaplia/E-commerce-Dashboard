@@ -1,0 +1,7 @@
+pandas
+numpy
+psycopg2-binary
+matplotlib
+seaborn
+scikit-learn
+python-dotenv

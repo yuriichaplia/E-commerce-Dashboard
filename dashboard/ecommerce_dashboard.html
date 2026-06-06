@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sales Analytics (2022-2024)</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <main class="report-shell">
+
+    <header class="report-header">
+      <div>
+        <p class="eyebrow">E-Commerce Analytics Project</p>
+        <h1>Sales performance report</h1>
+        <p class="report-subtitle">
+          Synthetic retail data · 2022-2024 · PostgreSQL pipeline
+        </p>
+      </div>
+
+      <div class="report-meta">
+        <span>Updated from analytics_summary.json</span>
+        <span>Cancelled and returned orders excluded from revenue KPIs</span>
+      </div>
+    </header>
+
+    <section class="summary-panel">
+      <div class="summary-copy">
+        <h2>Executive summary</h2>
+        <p id="executiveSummary">
+          Loading summary...
+        </p>
+      </div>
+
+      <div class="summary-kpis">
+        <div class="mini-kpi">
+          <span class="mini-kpi-label">Revenue</span>
+          <strong id="kpiRevenue">—</strong>
+        </div>
+        <div class="mini-kpi">
+          <span class="mini-kpi-label">Profit</span>
+          <strong id="kpiProfit">—</strong>
+        </div>
+        <div class="mini-kpi">
+          <span class="mini-kpi-label">Orders</span>
+          <strong id="kpiOrders">—</strong>
+        </div>
+        <div class="mini-kpi">
+          <span class="mini-kpi-label">Margin</span>
+          <strong id="kpiMargin">—</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar-row">
+      <div class="filter-group">
+        <span>Year</span>
+        <button class="tbtn active" onclick="setYear('all', this)">All</button>
+        <button class="tbtn" onclick="setYear('2022', this)">2022</button>
+        <button class="tbtn" onclick="setYear('2023', this)">2023</button>
+        <button class="tbtn" onclick="setYear('2024', this)">2024</button>
+      </div>
+
+      <div class="filter-group">
+        <span>Metric</span>
+        <button class="tbtn active" id="metricRevBtn" onclick="setMetric('revenue', this)">Revenue</button>
+        <button class="tbtn" id="metricProfBtn" onclick="setMetric('profit', this)">Profit</button>
+      </div>
+
+      <div class="filter-group">
+        <span>Chart</span>
+        <button class="tbtn active" onclick="setChartType('line', this)">Line</button>
+        <button class="tbtn" onclick="setChartType('bar', this)">Bar</button>
+      </div>
+    </section>
+
+    <section class="story-grid">
+      <article class="report-card hero-chart">
+        <div class="card-heading">
+          <div>
+            <h2>Revenue and profit trend</h2>
+            <p id="revTag">All years · line</p>
+          </div>
+        </div>
+        <canvas id="revChart" height="260"></canvas>
+      </article>
+
+      <aside class="side-notes">
+        <div class="note-box">
+          <span>Average order value</span>
+          <strong id="kpiAov">—</strong>
+        </div>
+        <div class="note-box">
+          <span>Repeat buyer rate</span>
+          <strong id="kpiRepeat">—</strong>
+        </div>
+        <div class="note-box">
+          <span>Inactive customers, 180d</span>
+          <strong id="kpiInactive">—</strong>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Business performance</p>
+        <h2>What is driving sales?</h2>
+      </div>
+
+      <div class="two-column">
+        <article class="report-card">
+          <h3>Category performance</h3>
+          <canvas id="catChart" height="250"></canvas>
+        </article>
+
+        <article class="report-card">
+          <h3>Revenue by region</h3>
+          <canvas id="regionChart" height="210"></canvas>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Region</th>
+                <th>Revenue</th>
+                <th>Orders</th>
+                <th>Share</th>
+              </tr>
+            </thead>
+            <tbody id="regionTbody"></tbody>
+          </table>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Customers</p>
+        <h2>Customer quality and retention</h2>
+      </div>
+
+      <div class="two-column uneven">
+        <article class="report-card">
+          <h3>RFM customer segments</h3>
+          <div id="segList"></div>
+          <canvas id="segChart" height="170"></canvas>
+        </article>
+
+        <article class="report-card">
+          <h3>Cohort retention</h3>
+          <div class="cohort-wrap">
+            <table class="cohort-tbl" id="cohortTable"></table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Products</p>
+        <h2>Best and weakest SKUs</h2>
+      </div>
+
+      <article class="report-card">
+        <div class="table-header">
+          <h3>Product performance</h3>
+          <div class="tab-row">
+            <button class="tab-btn active" onclick="switchTab('top', this)">Top performers</button>
+            <button class="tab-btn" onclick="switchTab('low', this)">Low performers</button>
+          </div>
+        </div>
+
+        <canvas id="prodChart" height="230"></canvas>
+        <table class="data-table" id="prodTable"></table>
+      </article>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading">
+        <p class="eyebrow">Analyst notes</p>
+        <h2>Key takeaways</h2>
+      </div>
+
+      <div class="insight-list" id="insightGrid"></div>
+    </section>
+
+    <footer class="report-footer">
+      <span>Data source: PostgreSQL</span>
+      <span>Dashboard: Chart.js + analytics_summary.json</span>
+      <span>Reference date: 2025-01-01</span>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
